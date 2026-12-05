@@ -1,0 +1,15 @@
+# Static site — no build step. Netlify serves this folder as-is.
+[build]
+  publish = "."
+  command = ""
+
+# /owner opens the owner console
+[[redirects]]
+  from = "/owner"
+  to = "/owner/"
+  status = 301
+
+[[headers]]
+  for = "/owner/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

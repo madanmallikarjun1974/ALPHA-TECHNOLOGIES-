@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner Console — ALPHA TECHNOLOGIES</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 18 12 28 12 40a20 20 0 0 0 40 0C52 28 42 18 32 4z' fill='%2300d1ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/owner.css">
+</head>
+<body class="owner">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#31f0d8"/><stop offset="1" stop-color="#2f7bff"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 64 64"><path d="M32 3C21 18 10 28.5 10 41a22 22 0 0 0 44 0C54 28.5 43 18 32 3z" fill="url(#lg)"/><path d="M40.5 33.5c-1.6 6.6-3.9 11-7.6 11-3.2 0-5.4-3.2-5.4-7.4 0-5 3-9.2 7.2-9.2 3.4 0 4.4 3.6 5.2 8.6.7 4.2 1.6 7 3.3 7" fill="none" stroke="#001424" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- login -->
+<div class="login" id="login">
+  <form class="login-card" id="loginForm">
+    <svg width="54" height="54"><use href="#logo"/></svg>
+    <h1>Owner console</h1><p>ALPHA TECHNOLOGIES · reports, products &amp; enquiries</p>
+    <div class="fld"><label>Password</label><input type="password" id="pw" autocomplete="current-password" placeholder="Enter owner password" required></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center">Unlock</button>
+    <div class="err" id="loginErr"></div>
+    <a href="../" class="back">← Back to customer website</a>
+  </form>
+</div>
+
+<!-- app -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a href="../" class="logo"><svg class="logo-mark"><use href="#logo"/></svg><span>ALPHA<small>OWNER CONSOLE</small></span></a>
+    <nav id="sideNav">
+      <button data-v="dash" class="on">▦ Dashboard</button>
+      <button data-v="products">◫ Products</button>
+      <button data-v="edit">＋ Add product</button>
+      <button data-v="leads">✉ Enquiries <b id="newCount"></b></button>
+      <button data-v="tests">★ Reviews <b id="revCount"></b></button>
+      <button data-v="reports">⇩ Reports &amp; Excel</button>
+      <button data-v="settings">⚙ Settings</button>
+    </nav>
+    <div class="side-foot"><div class="mode" id="modeBadge"></div><a href="../" target="_blank" class="btn btn-ghost btn-sm" style="justify-content:center">Open customer site ↗</a><button class="btn btn-sm logout" id="logout">Log out</button></div>
+  </aside>
+  <main class="main">
+    <div class="banner" id="demoBanner" hidden>Demo mode — data is saved in <b>this browser only</b>. Connect the free Google Sheets backend (Settings → Live database) so new products appear for every customer and every enquiry reaches you on any device.</div>
+
+    <!-- DASHBOARD -->
+    <section class="view on" id="v-dash">
+      <header class="vh"><div><h2>Good <span id="greet">day</span>, Ambarish</h2><p id="todayLine"></p></div><div class="row"><button class="btn btn-primary btn-sm" data-go="edit">＋ Add product</button><button class="btn btn-ghost btn-sm" id="quickXlsx">⇩ Download full report</button></div></header>
+      <div class="kpis" id="kpis"></div>
+      <div class="g2">
+        <div class="panel-o"><h3>Enquiries — last 14 days</h3><div id="leadChart"></div></div>
+        <div class="panel-o"><h3>Live products by brand</h3><div id="brandChart" class="bars"></div></div>
+      </div>
+      <div class="g2">
+        <div class="panel-o"><h3>Latest enquiries</h3><div id="latestLeads"></div></div>
+        <div class="panel-o"><h3>Most viewed products</h3><div id="topViews"></div></div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="view" id="v-products">
+      <header class="vh"><div><h2>Products</h2><p>Remove (hide) expired models — they disappear from the customer site instantly. Restore anytime.</p></div><button class="btn btn-primary btn-sm" data-go="edit">＋ Add product</button></header>
+      <div class="tools"><input id="pq" placeholder="Search products…"><select id="pBrand"></select><select id="pCat"></select><select id="pStatus"><option value="live">Live on website</option><option value="removed">Removed / expired</option><option value="all">All</option></select></div>
+      <div class="plist" id="plist"></div>
+    </section>
+
+    <!-- ADD / EDIT -->
+    <section class="view" id="v-edit">
+      <header class="vh"><div><h2 id="editTitle">Add a new product</h2><p>Fill the details and upload photos — once saved it appears on the customer website (prices are never shown).</p></div></header>
+      <form class="editor" id="editor">
+        <div class="ed-left">
+          <div class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden><div class="drop-in" id="dropIn"><b>Drop product photos here</b><span>or click to upload · JPG / PNG / WEBP · first photo is the cover</span></div></div>
+          <div class="thumbs" id="thumbs"></div>
+          <label class="tog"><input type="checkbox" id="studio" checked> Auto studio look (soft backdrop + reflection)</label>
+          <label class="tog"><input type="checkbox" name="featured"> Mark as bestseller</label>
+          <label class="tog"><input type="checkbox" name="active" checked> Show on customer website</label>
+        </div>
+        <div class="ed-right">
+          <div class="form">
+            <div class="fld"><label>Brand *</label><select name="brand" id="eBrand" required></select></div>
+            <div class="fld" id="newBrandF" hidden><label>New brand name</label><input name="newBrand" placeholder="e.g. Eureka"></div>
+            <div class="fld"><label>Category *</label><select name="category" id="eCat" required></select></div>
+            <div class="fld full"><label>Model name *</label><input name="name" required placeholder="e.g. KENT Grand Plus"></div>
+            <div class="fld full"><label>Technology (shown as tags, separate with +)</label><input name="tech" placeholder="RO + UV + UF + TDS Control"></div>
+          </div>
+          <h4 class="sub">Specifications <small>(length, width, height, capacity… add as many rows as you like)</small></h4>
+          <div id="specRows"></div>
+          <div class="row" style="flex-wrap:wrap"><button type="button" class="btn btn-ghost btn-sm" id="addSpec">＋ Add row</button><span class="presets" id="presets"></span></div>
+          <div class="fld full" style="margin-top:16px"><label>Key features (one per line)</label><textarea name="features" rows="5" placeholder="UV in tank&#10;Zero water wastage"></textarea></div>
+          <div id="compatF" hidden><div class="pills" id="compat"></div></div>
+          <div class="fld full"><label>Note to customers (optional)</label><input name="note" placeholder="e.g. Final configuration after site visit"></div>
+          <div class="row" style="margin-top:22px"><button class="btn btn-primary" type="submit">Save &amp; publish</button><button class="btn btn-ghost" type="button" id="cancelEdit">Cancel</button><a class="btn btn-ghost" id="previewLink" target="_blank" hidden>Preview on site ↗</a></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- LEADS -->
+    <section class="view" id="v-leads">
+      <header class="vh"><div><h2>Enquiries</h2><p>Every pop-up, contact form and product enquiry from the website.</p></div><button class="btn btn-primary btn-sm" id="leadsXlsx">⇩ Export to Excel</button></header>
+      <div class="tools"><input id="lq" placeholder="Search name, phone, question…"><select id="lStatus"><option value="">All statuses</option><option>New</option><option>Contacted</option><option>Converted</option><option>Closed</option></select><select id="lType"></select></div>
+      <div class="tablewrap"><table class="tbl" id="ltbl"></table></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="view" id="v-tests">
+      <header class="vh"><div><h2>Customer reviews</h2><p>Reviews posted by customers on the website appear here and go live immediately. Delete any review you don't want shown, or add one you received offline.</p></div><button class="btn btn-primary btn-sm" id="addTest">＋ Add a review</button></header>
+      <div class="tlist" id="tlist"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="v-reports">
+      <header class="vh"><div><h2>Reports &amp; Excel</h2><p>Download everything as a proper Excel workbook (.xlsx).</p></div></header>
+      <div class="rgrid">
+        <div class="panel-o rep"><h3>Full business report</h3><p>Summary, live products, removed products, enquiries, product views and daily visits — one workbook, multiple sheets.</p><button class="btn btn-primary" id="repFull">⇩ Download full report (.xlsx)</button></div>
+        <div class="panel-o rep"><h3>Product catalogue</h3><p>All products with brand, category, technology, every specification and status.</p><button class="btn btn-ghost" id="repProducts">⇩ Products (.xlsx)</button></div>
+        <div class="panel-o rep"><h3>Enquiries / leads</h3><p>Name, phone, area, interest, water source, question, status and date.</p><button class="btn btn-ghost" id="repLeads">⇩ Enquiries (.xlsx)</button></div>
+        <div class="panel-o rep"><h3>Date range</h3><p>Only enquiries between two dates.</p><div class="row"><input type="date" id="dFrom"><input type="date" id="dTo"></div><button class="btn btn-ghost" id="repRange" style="margin-top:12px">⇩ Enquiries in range</button></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings">
+      <header class="vh"><div><h2>Settings</h2></div></header>
+      <div class="rgrid">
+        <div class="panel-o"><h3>Change password</h3><form id="pwForm" class="form" style="grid-template-columns:1fr"><div class="fld"><label>Current password</label><input type="password" name="old" required></div><div class="fld"><label>New password (min 8 characters)</label><input type="password" name="nw" minlength="8" required></div><button class="btn btn-primary">Update password</button></form></div>
+        <div class="panel-o"><h3>Live database</h3><p id="liveInfo"></p><ol class="steps-o"><li>Open <b>backend/Code.gs</b> from the website folder.</li><li>Create a Google Sheet → Extensions → Apps Script → paste the code → Deploy as Web app (anyone).</li><li>Paste the web-app URL into <b>assets/js/config.js → backendUrl</b>.</li><li>Come back here and press <b>Publish catalogue</b> once.</li></ol><button class="btn btn-ghost" id="publishAll">Publish catalogue to live database</button></div>
+        <div class="panel-o"><h3>Backup &amp; restore</h3><p>Save everything (products, photos, enquiries, testimonials) to a file, or restore it on another computer.</p><div class="row"><button class="btn btn-ghost" id="backup">⇩ Backup (.json)</button><label class="btn btn-ghost">⇧ Restore<input type="file" id="restore" accept=".json" hidden></label></div></div>
+        <div class="panel-o"><h3>Reset catalogue</h3><p>Restore the original brochure catalogue (your enquiries are kept).</p><button class="btn btn-ghost" id="resetCat" style="color:var(--red)">Reset products</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- testimonial dialog -->
+<div class="modal" id="tModal"><div class="box" style="width:min(560px,100%);padding:30px"><button class="x" data-close>✕</button><h3 style="margin-bottom:18px" id="tTitle">Review</h3><form class="form" id="tForm" style="grid-template-columns:1fr 1fr"><div class="fld"><label>Customer name *</label><input name="name" required></div><div class="fld"><label>Area</label><input name="place"></div><div class="fld"><label>Rating</label><select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div><div class="fld full"><label>Review *</label><textarea name="text" required></textarea></div><div class="full"><button class="btn btn-primary">Save</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/xlsx-lite.js"></script>
+<script src="../assets/js/owner.js"></script>
+</body>
+</html>
